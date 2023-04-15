@@ -1,16 +1,10 @@
-! [로고](. /Docs/Images/UnLua.png)
-
-[! [라이선스](https://img.shields.io/badge/license-MIT-blue)](https://github.com/Tencent/UnLua/blob/master/LICENSE.TXT)
-[! [release](https://img.shields.io/github/v/release/Tencent/UnLua)](https://github.com/Tencent/UnLua/releases)
-[! [PR 환영](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/Tencent/UnLua/pulls)
-
 # 개요
-**UnLua**는 UE에 고도로 최적화된 **Lua 스크립팅 솔루션**입니다. UE 프로그래밍 모델을 따르며, 기능이 풍부하고 배우기 쉬우며, UE 프로그래머가 학습 비용 없이 사용할 수 있습니다.
+**UnLua**는 UE에 고도로 최적화된 **Lua 스크립팅 솔루션**입니다. UE 프로그래밍 모델을 따르며, 기능이 풍부하고 배우기 쉬우며, UE 프로그래머가 별다른 학습 비용없이 사용할 수 있습니다.
 
 # UE에서 Lua 사용
-* 글루 코드 없이 모든 UCLASS, UPROPERTY, UFUNCTION, USTRUCT, UENUM에 직접 액세스할 수 있습니다.
-* 블루프린트(이벤트/함수)에 정의된 구현을 대체합니다.
-* 다양한 유형의 이벤트 알림을 처리합니다 ( 리플리케이션 / 애니메이션 / 입력 ).
+* 글루 코드(Glue Code) 없이 모든 UCLASS, UPROPERTY, UFUNCTION, USTRUCT, UENUM에 직접 액세스할 수 있습니다.
+* 블루프린트(이벤트/함수)에 정의된 구현을 대체(Override)합니다.
+* 다양한 유형의 이벤트 알림(Event Notify)을 처리합니다 ( 리플리케이션 / 애니메이션 / 입력 ).
 
 기능에 대한 자세한 설명은 [기능 목록](Docs/CN/Features.md)을 참고하시기 바랍니다.
 
@@ -39,8 +33,8 @@
   4. `Content/Script/GameModes/BP_MyGameMode.lua`를 열고 코드를 작성합니다.
 
 # 더 많은 예제
-  * [01_HelloWorld](콘텐츠/스크립트/튜토리얼/01_HelloWorld.lua) 빠른 시작 예제
-  * [02_OverrideBlueprintEvents](콘텐츠/스크립트/튜토리얼/02_OverrideBlueprintEvents.lua) 오버라이드 블루프린트 이벤트 (오버라이드 함수)
+  * [01_HelloWorld](Contents/Script/Tutorial/01_HelloWorld.lua) 빠른 시작 예제
+  * [02_OverrideBlueprintEvents](Contents/Script/Tutorial/02_OverrideBlueprintEvents.lua) 오버라이드 블루프린트 이벤트 (오버라이드 함수)
   * [03_BindInputs](콘텐츠/스크립트/튜토리얼/03_BindInputs.lua) 입력 이벤트 바인딩
   * [04_DynamicBinding](콘텐츠/스크립트/튜토리얼/04_DynamicBinding.lua) 동적 바인딩
   * [05_BindDelegates](콘텐츠/스크립트/튜토리얼/05_BindDelegates.lua) 델리게이트 바인딩, 바인딩 해제 및 트리거링
