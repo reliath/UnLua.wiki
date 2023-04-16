@@ -314,7 +314,7 @@ Lua 함수 이름은 **'AnimNotify_'** + **{event name}**이어야 합니다.
 
 Lua로 원래 구현을 재정의한 경우 `Overridden`을 통해 원래 함수에 계속 액세스할 수 있습니다.
 
-``lua
+```lua
 function BP_PlayerController_C:ReceiveBeginPlay()
     local Widget = UWidgetBlueprintLibrary.Create(self, UClass.Load("/Game/Core/UI/UMG_Main"))
     위젯:뷰포트에 추가()
