@@ -28,11 +28,12 @@ UCLASS는 `IUnLuaInterface` 인터페이스를 구현하고 `GetModuleName_Imple
 ```cpp
 local Proj = World:SpawnActor(ProjClass, Transform, ESpawnActorCollisionHandlingMethod.AlwaysSpawn, self, self.Instigator, "Weapon.BP_. DefaultProjectile_C")
 ```
+
 `Weapon.BP_DefaultProjectile_C`는 [Lua 모듈 경로](#Lua 모듈 경로)입니다.
 
 #### Object
 
-``lua
+```lua
 local ProxyObj = NewObject(ObjClass, nil, nil, "Objects.ProxyObject")
 ```
 
