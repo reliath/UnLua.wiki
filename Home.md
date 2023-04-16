@@ -51,7 +51,7 @@
 UnLua 포함된 Lyra(https://github.com/xuyanghuang-tencent/LyraWithUnLua) 초보자를 위한 게임 팩을 기반으로한 완전한 예제입니다.
 
 # 문서
-주요 참고 목록 : [설정옵션](Settings) | 디버깅(Debugging) | 유용한팁(Tips) | 콘솔명령어(ConsoleCommand) | FAQ(FAQ)
+주요 참고 목록 : [설정옵션](Settings) | [디버깅](Debugging) | [인텔리센스](IntelliSence) | [콘솔명령어](ConsoleCommand) | [FAQ](FAQ)
 
 # 자세한 설명
 
