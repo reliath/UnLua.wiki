@@ -1,5 +1,3 @@
-[목차]
-
 # I. 개요
 UnLua는 기능이 풍부하고 고도로 최적화된 UE 스크립팅 솔루션입니다. 개발자는 루아를 사용하여 게임 로직을 작성할 수 있으며, 루아의 핫 리로드 기능 덕분에 게임 로직의 반복 작업을 훨씬 빠르게 수행할 수 있습니다. 이 글에서는 언루아의 주요 기능과 기본 프로그래밍 모델을 소개합니다.
 
@@ -137,4 +135,227 @@ local LocationCopy = Location
 
 ! [latent_function](... /이미지/잠복_함수.png)
 
-Lua 연결 내에서 Latent 함수를 호출할 수 있습니다: !
+Lua 연결 내에서 Latent 함수를 호출할 수 있습니다:
+
+```lua
+coroutine.resume(coroutine.create(function(GameMode, Duration)
+    UE.UKismetSystemLibrary.Delay(GameMode, Duration)
+end), self, 5.0)
+```
+
+### USTRUCT 액세스
+```lua
+local Position = UE.FVector()
+```
+**FVector** 는 USTRUCT 입니다.
+
+### 프로퍼티 액세스
+```lua
+local Position = FVector()
+Position.X = 256.0
+```
+**X** 는 **FVector** 의 UPROPERTY 입니다.
+
+### 위임
+
+다음 예제에서 첫 번째 파라미터는 델리게이트 바인딩의 수명을 지정하는 `UObject`입니다. 즉, 오브젝트가 무효화되면, 예를 들어 쓰레기가 수집되면 해당 콜백도 무효화됩니다.
+
+따라서 비즈니스 코드에서 객체가 소멸될 때 모든 델리게이트의 바인딩을 수동으로 해제할 필요는 없습니다(바인딩하고 바인딩 해제하는 것이 좋은 코딩 관행이지만).
+
+#### 유니캐스트 델리게이트 델리게이트
+self.Track`은 `FTimelineFloatTrack`의
+``lua
+-- 바인딩
+self.Track.InterpFunc:Bind(self, self.OnZoomInOutUpdate)
+
+-- 바인딩 해제
+self.Track.InterpFunc:Unbind(self, self.OnZoomInOutUpdate)
+
+-- 실행
+self.Track.InterpFunc:Execute(0.5)
+```
+
+#### 멀티캐스트 델리게이트 멀티캐스트 델리게이트
+self.Button``은 ``UButton``입니다.
+``lua
+-- 콜백 추가
+self.Button.OnClicked:Add(self, self.OnClicked_ExitButton)
+
+-- 콜백 제거
+self.Button.OnClicked:Remove(self, self.OnClicked_ExitButton)
+
+-- 모든 콜백 지우기
+self.Button.OnClicked:Clear()
+
+-- 트리거된 모든 콜백을 브로드캐스트합니다.
+self.Button.OnClicked:Broadcast()
+```
+
+#### 할당 및 매개변수 전달
+```lua
+
+-- 할당(바인딩과 동일)
+self.Track.InterpFunc = { self, self.OnZoomInOutUpdate }
+
+-- 델리게이트 파라미터 전달
+UE.UKismetSystemLibrary.K2_SetTimerDelegate({ self, self.OnZoomInOutUpdate }, 1, true)
+```
+
+### 열거형 UENUM
+```lua
+-- C++ 유형
+print(UE.EAttachmentRule.SnapToTarget)
+
+-- 블루프린트 유형 (UUserDefinedEnum)
+local MyEnum = UE.UObject.Load("/Game/Enums/MyEnum")
+print(MyEnum.Value1)
+
+-- 커스텀 콜리전 열거 유형
+print(UE.EObjectTypeQuery.Player)
+print(UE.ETraceTypeQuery.Weapon)
+```
+
+[커스텀 콜리전 열거형](. /CollisionEnum.md) 를 사용하면 구성된 이름으로 열거형 값에 직접 액세스할 수 있습니다.
+
+---
+
+# 4. 엔진에서 Lua 호출하기
+UnLua는 C++/스크립트 경계를 넘나드는 블루프린트 유사 솔루션을 제공하여, C++/블루프린트 코드에서 Lua를 호출할 수 있습니다.
+
+## 블루프린트 이벤트 대체하기
+다음을 포함한 **블루프린트 이벤트**의 모든 구현을 Lua 코드 오버라이드로 대체할 수 있습니다:
+
+**'BlueprintImplementableEvent'** 로 표시된 UFUNCTION
+**'블루프린트 네이티브 이벤트'** 로 표시된 UFUNCTION
+* 블루프린트에 정의된 **모든** 이벤트/함수
+
+### 예제 (반환값이 없는 블루프린트 이벤트)
+
+! [bp_imp_event](. /이미지/bp_imp_event.png)
+
+Lua에서 직접 대체할 수 있습니다:
+```lua
+함수 BP_PlayerController_C:ReceiveBeginPlay()
+    print("Lua로 ReceiveBeginPlay!")
+end
+```
+
+### 예제 (반환값이 있는 블루프린트 이벤트)
+
+! [bp_imp_event_ret](. /이미지/bp_imp_event_return_values.png)
+
+반환값과 Out 파라미터를 차례로 Lua 에서 반환하거나, Out 파라미터가 반환되지 않는 경우 기본적으로 들어오는 파라미터를 반환할 수 있습니다.
+
+```lua
+함수 BP_PlayerCharacter_C:GetCharacterInfo(HP, Position, Name)
+    return true, 99, FVector(128.0, 128.0, 0.0), "Marcus"
+end
+```
+
+## 애니메이션 이벤트 교체
+
+! [anim_notify](. /이미지/anim_notify.png)
+
+``` lua
+함수 ABP_PlayerCharacter_C:AnimNotify_NotifyPhysics()
+    UBPI_Interfaces_C.ChangeToRagdoll(self.Pawn)
+end
+```
+Lua 함수 이름은 **'AnimNotify_'** + **{이벤트 이름}**이어야 합니다.
+
+## 입력 이벤트 대체
+! [action_axis_inputs](. /이미지/액션_축_입력.png)
+
+참조 예: [03_BindInputs](... /... /콘텐츠/스크립트/튜토리얼/03_BindInputs.lua)
+
+## 리플리케이션 이벤트 교체
+참조 예제: [10_Replications](... /... /Content/Script/Tutorials/10_Replications.lua)
+
+## 대체된 함수 호출하기
+Lua로 원래 구현을 재정의한 경우 ``Overridden``을 통해 원래 함수에 계속 액세스할 수 있습니다.
+``lua
+함수 BP_PlayerController_C:ReceiveBeginPlay()
+    local Widget = UWidgetBlueprintLibrary.Create(self, UClass.Load("/Game/Core/UI/UMG_Main"))
+    위젯:뷰포트에 추가()
+    self.Overridden.ReceiveBeginPlay(self)
+end
+```
+
+self.Overridden.ReceiveBeginPlay(self)`는 원래 블루프린트에서 구현된 대로 `ReceiveBeginPlay`를 호출합니다.
+
+## C++에서 Lua 함수 호출하기
+
+* 전역 함수
+```
+템플릿 <타입명... T>
+FLuaRetValues Call(lua_State *L, const char *FuncName, T&&... Args).
+```
+
+글로벌 테이블의 * 함수
+```
+템플릿 <타입명... T>
+FLuaRetValues CallTableFunc(lua_State *L, const char *TableName, const char *FuncName, T&&... Args).
+```
+
+---
+
+# V. 가비지 컬렉션
+
+UnLua 버전 2.2부터 Lua 환경에서는 더 이상 `UObject`에 대한 참조를 추가하지 않으므로 더 이상 Lua 측에서 참조되는 객체에 대해 걱정할 필요가 없으며, 이로 인해 절대 해제할 수 없는 메모리 누수가 발생할 수 있습니다.
+
+UEGC에 의해 회수된 Lua 측의 객체에 접근하면 '해제된 객체의 프로퍼티를 읽으려고 시도했습니다'와 같은 에러가 발생합니다.
+
+이러한 오류가 발생하면 오브젝트가 UE 레퍼런스 체인에 있는지 확인해야 하며 다음과 같은 옵션을 사용할 수 있습니다:
+
+1. 오브젝트를 C++ 또는 블루프린트 프로퍼티 중 일부 UPROPERTY에 할당합니다.
+2. 오브젝트를 AddToRoot 에 할당합니다.
+3. `UnLua.Ref(Object)` 를 사용하여 [레퍼런스 프록시]를 생성합니다(#ReferenceProxy).
+
+## 참조 프록시
+
+Lua 측에서 `UObject`에 대한 참조를 유지해야 하는데 이를 할당할 적절한 참조 체인이 없는 경우, `UnLua.Ref` 인터페이스를 사용하여 참조 프록시인 ``UnLua:
+
+``lua
+local MyClass = UE.UClass.Load("/Game/MyClass")
+
+-- RefProxy 오브젝트가 lugc 가 아닌 한, 항상 MyClass 오브젝트에 대한 레퍼런스를 보유합니다.
+RefProxy = UnLua.Ref(MyClass)
+
+-- nil을 할당하면, 참조 프록시는 다음 lugc에서 회수되어 UObject에 대한 참조가 제거됩니다.
+RefProxy = nil
+```
+
+동일한 `UObject`에서 `UnLua.Ref`를 여러 번 호출하면 매번 동일한 레퍼런스 프록시가 반환되므로 중복 레퍼런스에 대해 걱정할 필요가 없습니다.
+
+또는, `UObject`에 대한 참조의 참조 라이프사이클을 루아 측의 참조 프록시 라이프사이클과 동기화할 수도 있습니다.
+
+``루아
+-- 예를 들어, UMyWidget 유형이 있습니다 (다른 선언은 생략).
+함수 UMyWidget:Construct()
+    self.MyClass = UE.UClass.Load("/Game/MyClass")
+    self.ClassRef = UnLua.Ref(self.MyClass)
+end
+
+-- 인스턴스를 생성하고 AddToViewport 를 호출합니다.
+-- MyWidget이 UE 레퍼런스 체인에 있으므로, 이 UI는 UE에서 회수되지 않습니다.
+-- 에 바인딩된 해당 테이블도 회수되지 않으며, 따라서 MyClass 도 회수되지 않습니다.
+지역 MyWidget = NewObject(UMyWidget)
+MyWidget:AddToViewport()
+
+-- UE 레퍼런스 체인이 제거되면, MyWidget 은 UEGC 가 됩니다.
+-- 가 되므로, 테이블의 루아 쪽은 Lua 에 의해 GC 가 되고 ClassRef 도 GC 가 됩니다.
+-- 따라서 레퍼런스 프록시가 UObject 에 대한 Lua 레퍼런스를 UE 측에 동기화시킨다고 이해할 수 있습니다.
+MyWidget:RemoveFromViewport()
+
+```
+
+가끔 로직이 레퍼런스를 제거하기 위해 프록시 오브젝트를 비우는 것을 잊어버리거나, 즉시 레퍼런스를 제거할 수 있기를 기대하는 경우(예: "게임에 들어가면 모든 로비 UI 해제" 같은 명확한 타이밍)가 있을 수 있습니다.
+
+UnLua.Unref(Object)` 를 사용하여 강제로 참조를 해제할 수 있습니다.
+
+참조가 해제되면 UEGC는 오브젝트를 정상적으로 재활용할 수 있습니다. 재활용이 완료되면 모든 Lua 측에서 오브젝트에 다시 접근할 때 오류 메시지가 표시되며 릴리스 로직을 쉽게 패치할 수 있습니다.
+
+# VI. 기타
+
+StaticExport(./StaticExportBinding.md)
+CustomGeneratedLuaTemplate(./CustomTemplate.md)
