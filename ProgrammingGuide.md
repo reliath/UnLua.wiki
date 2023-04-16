@@ -66,86 +66,101 @@ local Widget = UE.UWidgetBlueprintLibrary.Create(self, UE.UClass.Load("/Game/Cor
 
 **UWidgetBlueprintLibrary** 는 UCLASS 입니다. 해당 Lua 클래스 이름 규칙은 다음과 같아야 합니다:
 
-'C++ 접두사' + '클래스 이름' + '`_C``입니다.
+`C++ 접두사` + `클래스 이름` + `_C`입니다.
 
 여기서 접미사 `_C` 는 블루프린트 유형을 나타냅니다 (예: `AActor` (네이티브 클래스), `ABP_PlayerCharacter_C` (블루프린트 클래스)).
 
 ### UFUNCTION 액세스
+
 ```lua
 Widget:AddToViewport(0)
 ```
-'``AddToViewport``는 '``UUserWidget``의 UFUNCTION이고 '``0``은 함수 파라미터입니다.
-블루프린트 콜러블` 또는 `Exec` 으로 표시된 UFUNCTION의 파라미터에 기본값이 있는 경우, Lua 코드에서 무시할 수 있습니다: ``
+
+`AddToViewport`는 `UUserWidget`의 UFUNCTION이고 `0`은 함수 파라미터입니다.(`BlueprintCallable` 또는 `Exec` 으로 표시된) UFUNCTION의 파라미터에 기본값이 있는 경우, Lua 코드에서 무시할 수 있습니다:
+
 ```lua
-위젯:애드투뷰포트()
+Widget:AddToViewport()
 ```
 
 #### 출력 값 처리하기
 출력 값에는 **비상수 파라미터**와 **리턴 파라미터**가 포함되며, 두 파라미터는 **기본 유형(부울, 정수, 숫자, 문자열)**과 **비기본 유형(사용자 데이터)**을 구분합니다.
 
-##### 비상수 매개변수
-###### 기본 유형
+##### 상수가 아닌 매개변수
+###### Primitive
 ! [OUT_PRIMITIVE_TYPES](... /이미지/out_primitive_types.png)
 
 루아 코드:
+
 ```lua
-지역 레벨, 생명력, 이름 = self:GetPlayerBaseInfo()
+local Level, Health, Name = self:GetPlayerBaseInfo()
 ```
 
-###### 비 프리미티브 유형
+###### Non Primitive
 ! [out_non_primitive_types](. /이미지/아웃_비원시적_유형.png)
 
 Lua에서 이를 호출하는 방법은 두 가지가 있습니다:
 
 ```lua
-지역 HitResult = FHitResult()
+local HitResult = FHitResult()
 self:GetHitResult(HitResult)
 ```
+
 또는
+
 ```lua
 local HitResult = self:GetHitResult()
 ```
-첫 번째 사용법은 C++와 비슷하며 특히 루프에서 여러 번 호출할 때 두 번째 사용법보다 훨씬 더 성능 효율적입니다.
+
+첫 번째 사용법은 C++와 비슷하며 특히 루프에서 여러 번 호출할 때 두 번째 사용법보다 훨씬 더 성능상으로 효율적입니다.
 
 ##### 반환 매개변수
-###### 기본 유형
+###### Primitive Types
 ! [ret_primitive_types](. /이미지/return_primitive_types.png)
 
 루아 코드:
+
 ```lua
-지역 근접 피해 = self:GetMeleeDamage()
+local MeleeDamage = self:GetMeleeDamage()
 ```
 
-###### 비 프리미티브 유형
+###### Non Primitive Types
 ! [ret_non_primitive_types](. /이미지/return_non_primitive_types.png)
 
 Lua에서 이를 호출하는 방법은 세 가지가 있습니다:
+
 ```lua
-지역 위치 = self:GetCurrentLocation()
+local Location = self:GetCurrentLocation()
 ```
+
 또는
+
 ```lua
 local Location = UE.FVector()
 self:GetCurrentLocation(Location)
 ```
+
 그리고
+
 ```lua
 local Location = UE.FVector()
 local LocationCopy = self:GetCurrentLocation(Location)
 ```
+
 첫 번째가 가장 직관적이지만, 루프에서 여러 번 호출하면 후자의 두 가지가 더 높은 퍼포먼스를 냅니다. 세 번째는 다음과 같습니다:
-루아
-지역 위치 = UE.FVector()
+
+```lua
+local Location = UE.FVector()
 self:GetCurrentLocation(Location)
 local LocationCopy = Location
 ```
 
-#### 잠복 함수
-잠복 함수를 사용하면 개발자가 비동기 로직을 동기 코드 스타일로 작성할 수 있습니다. **지연**은 대표적인 잠복 함수입니다:
+#### Latent Function
+
+잠복 함수(latent function)를 사용하면 개발자가 비동기 로직을 동기 코드 스타일로 작성할 수 있습니다. **지연**은 대표적인 잠복 함수입니다:
 
 ! [latent_function](... /이미지/잠복_함수.png)
 
-Lua 연결 내에서 Latent 함수를 호출할 수 있습니다:
+Lua 코루틴 내에서 Latent 함수를 호출할 수 있습니다:
 
 ```lua
 coroutine.resume(coroutine.create(function(GameMode, Duration)
@@ -154,19 +169,23 @@ end), self, 5.0)
 ```
 
 ### USTRUCT 액세스
+
 ```lua
 local Position = UE.FVector()
 ```
+
 **FVector** 는 USTRUCT 입니다.
 
-### 프로퍼티 액세스
+### UPROPERTY 액세스
+
 ```lua
 local Position = FVector()
 Position.X = 256.0
 ```
+
 **X** 는 **FVector** 의 UPROPERTY 입니다.
 
-### 위임
+### Delegate
 
 다음 예제에서 첫 번째 파라미터는 델리게이트 바인딩의 수명을 지정하는 `UObject`입니다. 즉, 오브젝트가 무효화되면, 예를 들어 쓰레기가 수집되면 해당 콜백도 무효화됩니다.
 
@@ -174,6 +193,7 @@ Position.X = 256.0
 
 #### 유니캐스트 델리게이트 델리게이트
 self.Track`은 `FTimelineFloatTrack`의
+
 ``lua
 -- 바인딩
 self.Track.InterpFunc:Bind(self, self.OnZoomInOutUpdate)
