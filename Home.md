@@ -35,16 +35,16 @@
 # 더 많은 예제
   * [01_HelloWorld](Contents/Script/Tutorial/01_HelloWorld.lua) 빠른 시작 예제
   * [02_OverrideBlueprintEvents](Contents/Script/Tutorial/02_OverrideBlueprintEvents.lua) 오버라이드 블루프린트 이벤트 (오버라이드 함수)
-  * [03_BindInputs](콘텐츠/스크립트/튜토리얼/03_BindInputs.lua) 입력 이벤트 바인딩
-  * [04_DynamicBinding](콘텐츠/스크립트/튜토리얼/04_DynamicBinding.lua) 동적 바인딩
-  * [05_BindDelegates](콘텐츠/스크립트/튜토리얼/05_BindDelegates.lua) 델리게이트 바인딩, 바인딩 해제 및 트리거링
-  * [06_NativeContainers](콘텐츠/스크립트/튜토리얼/06_NativeContainers.lua) 엔진 레이어 네이티브 컨테이너 액세스
-  * [07_CallLatentFunction](콘텐츠/스크립트/튜토리얼/07_CallLatentFunction.lua) 동시 프로세스 내 `Latent` 함수 호출
-  * [08_CppCallLua](콘텐츠/스크립트/튜토리얼/08_CppCallLua.lua) C++에서 Lua 호출하기
-  * [09_StaticExport](콘텐츠/스크립트/튜토리얼/09_StaticExport.lua) Lua에서 사용하기 위한 커스텀 타입의 정적 익스포트
-  * [10_Replications](콘텐츠/스크립트/튜토리얼/10_Replications.lua) 네트워크 리플리케이션 이벤트 오버라이드
-  * [11_ReleaseUMG](콘텐츠/스크립트/튜토리얼/11_ReleaseUMG.lua) UMG 관련 오브젝트 릴리즈
-  * [12_CustomLoader](콘텐츠/스크립트/튜토리얼/12_CustomLoader.lua) 커스텀 로더
-  * [13_AnimNotify](콘텐츠/스크립트/튜토리얼/AN_FootStep.lua) 애니메이션 알림
+  * [03_BindInputs](Contents/Script/Tutorial/03_BindInputs.lua) 입력 이벤트 바인딩
+  * [04_DynamicBinding](Contents/Script/Tutorial/04_DynamicBinding.lua) 동적 바인딩
+  * [05_BindDelegates](Contents/Script/Tutorial/05_BindDelegates.lua) 델리게이트 바인딩, 바인딩 해제 및 트리거링
+  * [06_NativeContainers](Contents/Script/Tutorial/06_NativeContainers.lua) 엔진 레이어 네이티브 컨테이너 액세스
+  * [07_CallLatentFunction](Contents/Script/Tutorial/07_CallLatentFunction.lua) 동시 프로세스 내 `Latent` 함수 호출
+  * [08_CppCallLua](Contents/Script/Tutorial/08_CppCallLua.lua) C++에서 Lua 호출하기
+  * [09_StaticExport](Contents/Script/Tutorial/09_StaticExport.lua) Lua에서 사용하기 위한 커스텀 타입의 정적 익스포트
+  * [10_Replications](Contents/Script/Tutorial/10_Replications.lua) 네트워크 리플리케이션 이벤트 오버라이드
+  * [11_ReleaseUMG](Contents/Script/Tutorial/11_ReleaseUMG.lua) UMG 관련 오브젝트 릴리즈
+  * [12_CustomLoader](Contents/Script/Tutorial/12_CustomLoader.lua) 커스텀 로더
+  * [13_AnimNotify](Contents/Script/Tutorial/AN_FootStep.lua) 애니메이션 알림
 
-Translated with www.DeepL.com/Translator (free version)
+
