@@ -191,7 +191,7 @@ Position.X = 256.0
 
 따라서 비즈니스 코드에서 객체가 소멸될 때 모든 델리게이트의 바인딩을 수동으로 해제할 필요는 없습니다(바인딩하고 바인딩 해제하는 것이 좋은 코딩 관행이지만).
 
-#### 유니캐스트 델리게이트 델리게이트
+#### Unicast Delegate
 self.Track`은 `FTimelineFloatTrack`의
 
 ``lua
@@ -205,8 +205,10 @@ self.Track.InterpFunc:Unbind(self, self.OnZoomInOutUpdate)
 self.Track.InterpFunc:Execute(0.5)
 ```
 
-#### 멀티캐스트 델리게이트 멀티캐스트 델리게이트
+#### Multicast Delegate
+
 self.Button``은 ``UButton``입니다.
+
 ``lua
 -- 콜백 추가
 self.Button.OnClicked:Add(self, self.OnClicked_ExitButton)
@@ -222,6 +224,7 @@ self.Button.OnClicked:Broadcast()
 ```
 
 #### 할당 및 매개변수 전달
+
 ```lua
 
 -- 할당(바인딩과 동일)
