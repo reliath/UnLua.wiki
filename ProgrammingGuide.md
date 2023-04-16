@@ -20,34 +20,43 @@ UCLASS는 `IUnLuaInterface` 인터페이스를 구현하고 `GetModuleName_Imple
 ! [bp_getmodulename](. /이미지/bp_getmodulename.png)
 
 ## 동적 바인딩
+
 다이내믹 바인딩은 런타임에 스폰된 액터와 오브젝트에 적용됩니다.
 
-#### 액터
+#### Actor
+
 ```cpp
 local Proj = World:SpawnActor(ProjClass, Transform, ESpawnActorCollisionHandlingMethod.AlwaysSpawn, self, self.Instigator, "Weapon.BP_. DefaultProjectile_C")
 ```
-Weapon.BP_DefaultProjectile_C`는 [Lua 모듈 경로](#Lua 모듈 경로)입니다.
+`Weapon.BP_DefaultProjectile_C`는 [Lua 모듈 경로](#Lua 모듈 경로)입니다.
 
-#### 오브젝트
+#### Object
+
 ``lua
 local ProxyObj = NewObject(ObjClass, nil, nil, "Objects.ProxyObject")
 ```
-오브젝트`` 오브젝트.프록시 오브젝트``는 [루아 모듈 경로](#루아 모듈 경로)입니다.
+
+`Objects.ProxyObject`는 [루아 모듈 경로](#Lua 모듈 경로)입니다.
 
 ## Lua 모듈 경로
+
 정적 바인딩과 동적 바인딩 모두 Lua 모듈 경로를 지정해야 합니다. 쉼표로 구분된 **{프로젝트 디렉토리}/콘텐츠/스크립트** 아래의 Lua 파일에 대한 **상대 경로**입니다.
 
 ---
 
 # III. Lua에서 엔진 호출하기
+
 UnLua는 Lua 측에서 엔진에 접근하는 두 가지 방법을 제공합니다:
+
 1. 반사 시스템을 사용하여 동적으로 내보내기
-2. 리플렉션 시스템을 우회하여 클래스, 멤버 변수, 멤버 함수, 전역 함수, 열거형 등과 같은 정적으로 익스포트합니다.
+1. 리플렉션 시스템을 우회하여 클래스, 멤버 변수, 멤버 함수, 전역 함수, 열거형 등과 같은 정적으로 익스포트합니다.
 
 ## 반사 시스템을 사용한 동적 내보내기
+
 리플렉션 시스템을 사용한 동적 내보내기, 더 깔끔하고 간결한 코드, 많은 글루 코드가 필요 없습니다.
 
 ### UCLASS에 액세스하기
+
 ```lua
 local Widget = UE.UWidgetBlueprintLibrary.Create(self, UE.UClass.Load("/Game/Core/UI/UMG_Main_C"))
 ```
