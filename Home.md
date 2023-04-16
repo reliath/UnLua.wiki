@@ -33,19 +33,19 @@
   4. `Content/Script/GameModes/BP_MyGameMode.lua`를 열고 코드를 작성합니다.
 
 # 더 많은 예제
-  * [01_HelloWorld](Contents/Script/Tutorial/01_HelloWorld.lua) 빠른 시작 예제
-  * [02_OverrideBlueprintEvents](Contents/Script/Tutorial/02_OverrideBlueprintEvents.lua) 오버라이드 블루프린트 이벤트 (오버라이드 함수)
-  * [03_BindInputs](Contents/Script/Tutorial/03_BindInputs.lua) 입력 이벤트 바인딩
-  * [04_DynamicBinding](Contents/Script/Tutorial/04_DynamicBinding.lua) 동적 바인딩
-  * [05_BindDelegates](Contents/Script/Tutorial/05_BindDelegates.lua) 델리게이트 바인딩, 바인딩 해제 및 트리거링
-  * [06_NativeContainers](Contents/Script/Tutorial/06_NativeContainers.lua) 엔진 레이어 네이티브 컨테이너 액세스
-  * [07_CallLatentFunction](Contents/Script/Tutorial/07_CallLatentFunction.lua) 동시 프로세스 내 `Latent` 함수 호출
-  * [08_CppCallLua](Contents/Script/Tutorial/08_CppCallLua.lua) C++에서 Lua 호출하기
-  * [09_StaticExport](Contents/Script/Tutorial/09_StaticExport.lua) Lua에서 사용하기 위한 커스텀 타입의 정적 익스포트
-  * [10_Replications](Contents/Script/Tutorial/10_Replications.lua) 네트워크 리플리케이션 이벤트 오버라이드
-  * [11_ReleaseUMG](Contents/Script/Tutorial/11_ReleaseUMG.lua) UMG 관련 오브젝트 릴리즈
-  * [12_CustomLoader](Contents/Script/Tutorial/12_CustomLoader.lua) 커스텀 로더
-  * [13_AnimNotify](Contents/Script/Tutorial/AN_FootStep.lua) 애니메이션 알림
+  * 01_HelloWorld(Contents/Script/Tutorial/01_HelloWorld.lua) 빠른 시작 예제
+  * 02_OverrideBlueprintEvents(Contents/Script/Tutorial/02_OverrideBlueprintEvents.lua) 오버라이드 블루프린트 이벤트 (오버라이드 함수)
+  * 03_BindInputs(Contents/Script/Tutorial/03_BindInputs.lua) 입력 이벤트 바인딩
+  * 04_DynamicBinding(Contents/Script/Tutorial/04_DynamicBinding.lua) 동적 바인딩
+  * 05_BindDelegates(Contents/Script/Tutorial/05_BindDelegates.lua) 델리게이트 바인딩, 바인딩 해제 및 트리거링
+  * 06_NativeContainers(Contents/Script/Tutorial/06_NativeContainers.lua) 엔진 레이어 네이티브 컨테이너 액세스
+  * 07_CallLatentFunction(Contents/Script/Tutorial/07_CallLatentFunction.lua) 동시 프로세스 내 `Latent` 함수 호출
+  * 08_CppCallLua(Contents/Script/Tutorial/08_CppCallLua.lua) C++에서 Lua 호출하기
+  * 09_StaticExport(Contents/Script/Tutorial/09_StaticExport.lua) Lua에서 사용하기 위한 커스텀 타입의 정적 익스포트
+  * 10_Replications(Contents/Script/Tutorial/10_Replications.lua) 네트워크 리플리케이션 이벤트 오버라이드
+  * 11_ReleaseUMG(Contents/Script/Tutorial/11_ReleaseUMG.lua) UMG 관련 오브젝트 릴리즈
+  * 12_CustomLoader(Contents/Script/Tutorial/12_CustomLoader.lua) 커스텀 로더
+  * 13_AnimNotify(Contents/Script/Tutorial/AN_FootStep.lua) 애니메이션 알림
 
 # 실전 예제
 UnLua 포함된 Lyra(https://github.com/xuyanghuang-tencent/LyraWithUnLua) 초보자를 위한 게임 팩을 기반으로한 완전한 예제입니다.
@@ -55,11 +55,11 @@ UnLua 포함된 Lyra(https://github.com/xuyanghuang-tencent/LyraWithUnLua) 초�
 
 # 자세한 설명
 
-* 프로그래밍 가이드(Doc/Detail/ProgrammingGuide) : UnLua의 주용 기능 및 프로그래밍 모드 소개
-* 플러그인 및 모듈(Doc/Detail/Plugins) : 플러그인 디렉터리 아래에 있는 플러그인 및 플러그인에 포함된 모듈 목록
-* 기능 목록(Doc/Detail/Features): 더 자세한 기능에 관련된 설명
-* 구현 원칙(Doc/Detail/Principles) : UnLua의 두가지 Override 매커니즘 소개
-* API(Doc/Detail/APIs) : UnLua 에 대한 자세한 설명
+* [프로그래밍 가이드](Doc/Detail/ProgrammingGuide) : UnLua의 주용 기능 및 프로그래밍 모드 소개
+* [플러그인 및 모듈](Doc/Detail/Plugins) : 플러그인 디렉터리 아래에 있는 플러그인 및 플러그인에 포함된 모듈 목록
+* [기능 목록](Doc/Detail/Features): 더 자세한 기능에 관련된 설명
+* [구현 원칙](Doc/Detail/Principles) : UnLua의 두가지 Override 매커니즘 소개
+* [API](Doc/Detail/APIs) : UnLua 에 대한 자세한 설명
 
 기술 지원
 권장 VSCode 플러그인 : Lua Booster
