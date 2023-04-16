@@ -51,11 +51,11 @@ self["공백이 있는 함수 이름"](self) -- "인스턴스 함수"
 
 ## 디버깅은 어떻게 사용하나요?
 
-문서 참조: [디버깅](Debugging.md)
+문서 참조: [디버깅](Debugging)
 
 ## IntelliSense(스마트 프롬프트)는 어떻게 사용하나요?
 
-참조 문서: [IntelliSense](IntelliSense.md)
+참조 문서: [IntelliSense](IntelliSense)
 
 ## 어떤 제품에 UnLua가 사용되나요?
 
