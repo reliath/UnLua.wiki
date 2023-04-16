@@ -47,4 +47,20 @@
   * [12_CustomLoader](Contents/Script/Tutorial/12_CustomLoader.lua) 커스텀 로더
   * [13_AnimNotify](Contents/Script/Tutorial/AN_FootStep.lua) 애니메이션 알림
 
+# 실전 예제
+UnLua 포함된 Lyra(https://github.com/xuyanghuang-tencent/LyraWithUnLua) 초보자를 위한 게임 팩을 기반으로한 완전한 예제입니다.
+
+# 문서
+주요 참고 목록 : 설정옵션(Doc/Settings) | 디버깅(Doc/Debugging) | 유용한팁(Doc/Tips) | 콘솔명령어(Doc/ConsoleCommand) | FAQ(Doc/FAQ)
+
+# 자세한 설명
+
+* 프로그래밍 가이드(Doc/Detail/ProgrammingGuide) : UnLua의 주용 기능 및 프로그래밍 모드 소개
+* 플러그인 및 모듈(Doc/Detail/Plugins) : 플러그인 디렉터리 아래에 있는 플러그인 및 플러그인에 포함된 모듈 목록
+* 기능 목록(Doc/Detail/Features): 더 자세한 기능에 관련된 설명
+* 구현 원칙(Doc/Detail/Principles) : UnLua의 두가지 Override 매커니즘 소개
+* API(Doc/Detail/APIs) : UnLua 에 대한 자세한 설명
+
+기술 지원
+권장 VSCode 플러그인 : Lua Booster
 
