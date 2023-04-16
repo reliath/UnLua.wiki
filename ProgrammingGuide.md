@@ -194,7 +194,7 @@ Position.X = 256.0
 #### Unicast Delegate
 `self.Track`은 `FTimelineFloatTrack`의
 
-``lua
+```lua
 -- 바인딩
 self.Track.InterpFunc:Bind(self, self.OnZoomInOutUpdate)
 
