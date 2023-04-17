@@ -84,9 +84,7 @@ Widget:AddToViewport()
 
 #### 출력 값 처리하기
 
-출력 값에는 **non-constant parameter**와 **return parameter**가 포함되며, 두 파라매터는 **기본타입(Primitive : bool, int, number, string)**과 **비기본타입(Non-primitive : userdata)**을 구분합니다.
-
-출력 값에는 **비상수 파라미터**와 **리턴 파라미터**가 포함되며, 두 파라미터는 Primitive Type(bool, int, number, string)과 **Non-Primitive Type(Custom Data)**을 구분합니다.
+출력 값에는 non-constant parameter와 return parameter가 포함되며, 두 파라매터는 기본타입(Primitive : bool, int, number, string)과 비기본타입(Non-primitive : userdata)을 구분합니다.
 
 ##### 상수가 아닌 매개변수
 ###### Primitive
