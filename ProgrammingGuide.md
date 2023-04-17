@@ -41,7 +41,7 @@ local ProxyObj = NewObject(ObjClass, nil, nil, "Objects.ProxyObject")
 
 ## Lua 모듈 경로
 
-정적 바인딩과 동적 바인딩 모두 Lua 모듈 경로를 지정해야 합니다. 쉼표로 구분된 **{프로젝트 디렉토리}/콘텐츠/스크립트** 아래의 Lua 파일에 대한 **상대 경로**입니다.
+정적 바인딩과 동적 바인딩 모두 Lua 모듈 경로를 지정해야 합니다. 점(.)으로 구분된 **{프로젝트 디렉토리}/Content/Script** 아래의 Lua 파일에 대한 **상대 경로**입니다.
 
 ---
 
