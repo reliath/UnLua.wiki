@@ -83,10 +83,12 @@ Widget:AddToViewport()
 ```
 
 #### 출력 값 처리하기
-출력 값에는 **비상수 파라미터**와 **리턴 파라미터**가 포함되며, 두 파라미터는 **기본 유형(부울, 정수, 숫자, 문자열)**과 **비기본 유형(사용자 데이터)**을 구분합니다.
+
+출력 값에는 **비상수 파라미터**와 **리턴 파라미터**가 포함되며, 두 파라미터는 **Primitive Type(bool, int, number, string)**과 **Non-Primitive Type(Custom Data)**을 구분합니다.
 
 ##### 상수가 아닌 매개변수
 ###### Primitive
+
 ! [OUT_PRIMITIVE_TYPES](... /이미지/out_primitive_types.png)
 
 루아 코드:
